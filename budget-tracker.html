@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Ledger — Budget Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F0EB;
+      --ink: #1F201E;
+      --ink-muted: #5F615C;
+      --ink-faint: #8C8E87;
+      --border: #E2DFD7;
+      --border-strong: #C9C5BA;
+      --green: #2C5E4F;
+      --green-bg: #EDF3F0;
+      --amber: #9A6B2F;
+      --amber-bg: #F7F1E8;
+      --terracotta: #A64B3C;
+      --terracotta-bg: #F8EEEC;
+      --accent: #2C5E4F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 28px;
+    }
+
+    .brand h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .brand p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .month-nav {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .month-nav button {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+
+    .month-nav button:hover { background: var(--surface-subtle); }
+
+    .month-label {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      min-width: 148px;
+      text-align: center;
+      padding: 0 8px;
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.825rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-subtle); border-color: var(--ink-faint); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover { background: #333531; border-color: #333531; }
+
+    /* Summary Bar */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .summary-card .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .summary-card .value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .summary-card .sub {
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      margin-top: 4px;
+    }
+
+    .val-green { color: var(--green) !important; }
+    .val-amber { color: var(--amber) !important; }
+    .val-terracotta { color: var(--terracotta) !important; }
+
+    /* Table Card */
+    .ledger-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .ledger-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .ledger-header h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #FAF9F6; }
+
+    .due-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      width: 90px;
+      white-space: nowrap;
+    }
+
+    .vendor-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border-strong);
+      transition: all 0.15s;
+    }
+
+    .vendor-btn:hover {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 135px;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+
+    input[type="number"], input[type="date"], input[type="text"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.85rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input[type="number"] {
+      font-family: 'JetBrains Mono', monospace;
+      padding-left: 22px;
+      text-align: right;
+    }
+
+    input[type="date"] {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      width: 145px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-paid { background: var(--green-bg); color: var(--green); }
+    .status-unpaid { background: var(--surface-subtle); color: var(--ink-muted); }
+    .status-upcoming { background: var(--amber-bg); color: var(--amber); }
+    .status-overdue { background: var(--terracotta-bg); color: var(--terracotta); }
+
+    .delete-row-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-faint);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .delete-row-btn:hover { color: var(--terracotta); background: var(--terracotta-bg); }
+
+    /* Add Credit Card Form */
+    .add-cc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 20px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .add-cc-bar input[type="text"] { max-width: 240px; background: var(--surface); }
+
+    /* Vendor History View */
+    .hidden { display: none !important; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-bottom: 18px;
+      padding: 4px 0;
+    }
+
+    .back-link:hover { color: var(--ink); }
+
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .chart-header h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 680px) {
+      .container { padding: 24px 14px 60px; }
+      header { align-items: flex-start; }
+      .brand h1 { font-size: 1.75rem; }
+      input[type="date"] { width: 130px; }
+      .input-wrap { width: 112px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Main Ledger View -->
+    <div id="main-view">
+      <header>
+        <div class="brand">
+          <h1>Monthly Ledger</h1>
+          <p>Personal bill &amp; expense tracker · Click any vendor for 12-month history</p>
+        </div>
+        <div class="header-controls">
+          <div class="month-nav">
+            <button id="prev-month" title="Previous Month">&larr;</button>
+            <div class="month-label" id="current-month-label">December 2026</div>
+            <button id="next-month" title="Next Month">&rarr;</button>
+          </div>
+          <button class="btn" id="export-btn" title="Download JSON backup">Export Backup</button>
+          <button class="btn" id="import-btn" title="Restore JSON backup">Import</button>
+          <input type="file" id="import-file" accept=".json" class="hidden" />
+        </div>
+      </header>
+
+      <!-- Summary Bar -->
+      <section class="summary-grid" aria-label="Monthly Summary">
+        <div class="summary-card">
+          <div class="label">Total Paid</div>
+          <div class="value val-green" id="sum-paid">$0.00</div>
+          <div class="sub" id="sum-paid-count">0 of 17 items logged</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Remaining / Unpaid</div>
+          <div class="value" id="sum-unpaid">17 items</div>
+          <div class="sub">Standard bills &amp; entries</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Upcoming Due (7 Days)</div>
+          <div class="value val-amber" id="sum-upcoming">0</div>
+          <div class="sub" id="sum-upcoming-sub">Within next 7 days</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Credit Card Payments</div>
+          <div class="value" id="sum-cc">$0.00</div>
+          <div class="sub" id="sum-cc-count">0 custom lines this month</div>
+        </div>
+      </section>
+
+      <!-- Fixed & Variable Monthly Bills -->
+      <section class="ledger-card">
+        <div class="ledger-header">
+          <h2>Monthly Bills &amp; Household Expenses</h2>
+          <span style="font-size: 0.78rem; color: var(--ink-muted);" id="save-indicator">Auto-saved locally</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Due</th>
+                <th>Vendor</th>
+                <th>Amount Paid</th>
+                <th>Date Paid</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bills-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Monthly Credit Card Payments -->
+      <section class="ledger-card">
+        <div class="ledger-header">
+          <h2>Credit Card Payments</h2>
+          <span style="font-size: 0.78rem; color: var(--ink-muted);">Custom lines for this month</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Due / Ref</th>
+                <th>Card Name</th>
+                <th>Amount Paid</th>
+                <th>Date Paid</th>
+                <th>Status</th>
+                <th style="width: 48px;"></th>
+              </tr>
+            </thead>
+            <tbody id="cc-tbody"></tbody>
+          </table>
+        </div>
+        <div class="add-cc-bar">
+          <input type="text" id="new-cc-name" placeholder="Card name (e.g., Chase Sapphire)" />
+          <input type="text" id="new-cc-due" placeholder="Due date (e.g., 15th)" style="max-width: 150px;" />
+          <button class="btn btn-primary" id="add-cc-btn">+ Add Card Line</button>
+        </div>
+      </section>
+
+      <footer>
+        <span>Data persists automatically in your browser (localStorage). Use Export Backup to sync or move between devices.</span>
+        <span class="mono" id="ledger-total-footer">Grand Total Paid: $0.00</span>
+      </footer>
+    </div>
+
+    <!-- Vendor History View -->
+    <div id="vendor-view" class="hidden">
+      <button class="back-link" id="back-to-ledger">&larr; Back to Monthly Ledger</button>
+      <header style="margin-bottom: 24px;">
+        <div class="brand">
+          <h1 id="vendor-title">Vendor Name</h1>
+          <p id="vendor-subtitle">12-month payment history &amp; trend</p>
+        </div>
+      </header>
+
+      <section class="summary-grid">
+        <div class="summary-card">
+          <div class="label">12-Month Total</div>
+          <div class="value" id="v-total">$0.00</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Monthly Average</div>
+          <div class="value" id="v-avg">$0.00</div>
+          <div class="sub">Across months with payments</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Highest Payment</div>
+          <div class="value val-amber" id="v-max">$0.00</div>
+        </div>
+      </section>
+
+      <section class="chart-box">
+        <div class="chart-header">
+          <h3>Past 12 Months</h3>
+          <span style="font-size: 0.78rem; color: var(--ink-muted);" id="chart-range-label"></span>
+        </div>
+        <div class="chart-svg-wrap" id="chart-container"></div>
+      </section>
+
+      <section class="ledger-card">
+        <div class="ledger-header">
+          <h2>Payment Log</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Billing Month</th>
+                <th>Amount Paid</th>
+                <th>Date Paid</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="vendor-history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    const BASE_BILLS = [
+      { id: 'tva-mortgage', dueDay: 1, dueLabel: '1st', vendor: 'TVA (Mortgage)' },
+      { id: 'cross-country-mortgage', dueDay: 1, dueLabel: '1st', vendor: 'Cross Country Mortgage' },
+      { id: 'hbo-max', dueDay: 6, dueLabel: '6th', vendor: 'HBO MAX' },
+      { id: 'youtube-premium', dueDay: 6, dueLabel: '6th', vendor: 'YouTube Premium' },
+      { id: 'netflix', dueDay: 6, dueLabel: '6th', vendor: 'Netflix' },
+      { id: 'farm-bureau-life', dueDay: 7, dueLabel: '7th', vendor: 'Farm Bureau Life Insurance' },
+      { id: 'kub-electric', dueDay: 10, dueLabel: '10th', vendor: 'KUB (Electric)' },
+      { id: 'kub-fiber', dueDay: 13, dueLabel: '13th', vendor: 'KUB (Fiber)' },
+      { id: 'west-knox-utility', dueDay: 20, dueLabel: '20th', vendor: 'West Knox Utility District' },
+      { id: 'progressive-car', dueDay: 24, dueLabel: '24th', vendor: 'Progressive Car' },
+      { id: 't-mobile', dueDay: 24, dueLabel: '24th', vendor: 'T-Mobile' },
+      { id: 'youtube-tv', dueDay: 27, dueLabel: '27th', vendor: 'YouTube TV' },
+      { id: 'waste-management', dueDay: 30, dueLabel: '30th', vendor: 'Waste Management' },
+      { id: 'groceries-1', dueDay: null, dueLabel: '—', vendor: 'Groceries (1)' },
+      { id: 'groceries-2', dueDay: null, dueLabel: '—', vendor: 'Groceries (2)' },
+      { id: 'gas-1', dueDay: null, dueLabel: '—', vendor: 'Gas (1)' },
+      { id: 'gas-2', dueDay: null, dueLabel: '—', vendor: 'Gas (2)' },
+    ];
+
+    const STORAGE_KEY = 'monthly_ledger_data_v1';
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    // Default start: December 2026
+    let currentYear = 2026;
+    let currentMonth = 11; // 0-indexed (11 = December)
+    let store = loadStore();
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { months: {} };
+    }
+
+    function saveStore(silent = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      const ind = document.getElementById('save-indicator');
+      if (ind) {
+        ind.textContent = 'Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+      if (!silent) showToast('Changes saved');
+    }
+
+    function getMonthKey(year, month) {
+      return `${year}-${String(month + 1).padStart(2, '0')}`;
+    }
+
+    function getMonthData(year, month) {
+      const key = getMonthKey(year, month);
+      if (!store.months[key]) {
+        store.months[key] = { bills: {}, cards: [] };
+      }
+      return store.months[key];
+    }
+
+    function fmtCurrency(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return '$0.00';
+      return num.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function getBillStatus(bill, entry) {
+      const hasAmount = entry && entry.amount !== '' && entry.amount !== undefined && parseFloat(entry.amount) > 0;
+      const hasDate = entry && entry.datePaid;
+      if (hasAmount || hasDate) {
+        return { label: 'Paid', cls: 'status-paid' };
+      }
+      if (!bill.dueDay) return { label: 'Unpaid', cls: 'status-unpaid' };
+
+      const today = new Date();
+      if (today.getFullYear() === currentYear && today.getMonth() === currentMonth) {
+        const diff = bill.dueDay - today.getDate();
+        if (diff < 0) return { label: 'Past Due', cls: 'status-overdue' };
+        if (diff <= 7) return { label: `Due in ${diff}d`, cls: 'status-upcoming' };
+      }
+      return { label: 'Unpaid', cls: 'status-unpaid' };
+    }
+
+    function renderLedger() {
+      document.getElementById('current-month-label').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+      const mData = getMonthData(currentYear, currentMonth);
+
+      // Bills Table
+      const tbody = document.getElementById('bills-tbody');
+      tbody.innerHTML = '';
+
+      let totalPaid = 0;
+      let paidCount = 0;
+      let upcomingCount = 0;
+
+      const today = new Date();
+      const isCurrentRealMonth = (today.getFullYear() === currentYear && today.getMonth() === currentMonth);
+
+      BASE_BILLS.forEach(bill => {
+        const entry = mData.bills[bill.id] || { amount: '', datePaid: '' };
+        const amt = parseFloat(entry.amount);
+        const isPaid = (!isNaN(amt) && amt > 0) || Boolean(entry.datePaid);
+        if (!isNaN(amt) && amt > 0) totalPaid += amt;
+        if (isPaid) paidCount++;
+
+        const status = getBillStatus(bill, entry);
+        if (!isPaid && bill.dueDay && isCurrentRealMonth) {
+          const diff = bill.dueDay - today.getDate();
+          if (diff >= 0 && diff <= 7) upcomingCount++;
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="due-cell">${bill.dueLabel}</td>
+          <td>
+            <button class="vendor-btn" data-vendor-id="${bill.id}" data-vendor-name="${bill.vendor}">
+              ${bill.vendor}
+            </button>
+          </td>
+          <td>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" step="0.01" min="0" placeholder="0.00" value="${entry.amount || ''}" data-bill-id="${bill.id}" data-field="amount" />
+            </div>
+          </td>
+          <td>
+            <input type="date" value="${entry.datePaid || ''}" data-bill-id="${bill.id}" data-field="datePaid" />
+          </td>
+          <td>
+            <span class="status-pill ${status.cls}">${status.label}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Credit Cards Table
+      const ccTbody = document.getElementById('cc-tbody');
+      ccTbody.innerHTML = '';
+      let ccTotal = 0;
+
+      if (mData.cards.length === 0) {
+        const emptyTr = document.createElement('tr');
+        emptyTr.innerHTML = `<td colspan="6" style="color: var(--ink-faint); font-style: italic; text-align: center; padding: 18px;">No credit card payments added for ${MONTH_NAMES[currentMonth]}.</td>`;
+        ccTbody.appendChild(emptyTr);
+      } else {
+        mData.cards.forEach((card, idx) => {
+          const amt = parseFloat(card.amount);
+          if (!isNaN(amt) && amt > 0) ccTotal += amt;
+          const isPaid = (!isNaN(amt) && amt > 0) || Boolean(card.datePaid);
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="due-cell">${card.dueLabel || '—'}</td>
+            <td>
+              <button class="vendor-btn" data-card-name="${card.name}">
+                ${card.name}
+              </button>
+            </td>
+            <td>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input type="number" step="0.01" min="0" placeholder="0.00" value="${card.amount || ''}" data-cc-idx="${idx}" data-cc-field="amount" />
+              </div>
+            </td>
+            <td>
+              <input type="date" value="${card.datePaid || ''}" data-cc-idx="${idx}" data-cc-field="datePaid" />
+            </td>
+            <td>
+              <span class="status-pill ${isPaid ? 'status-paid' : 'status-unpaid'}">${isPaid ? 'Paid' : 'Unpaid'}</span>
+            </td>
+            <td>
+              <button class="delete-row-btn" data-delete-cc="${idx}" title="Remove line">&times;</button>
+            </td>
+          `;
+          ccTbody.appendChild(tr);
+        });
+      }
+
+      // Summary Bar Update
+      const unpaidCount = BASE_BILLS.length - paidCount;
+      document.getElementById('sum-paid').textContent = fmtCurrency(totalPaid);
+      document.getElementById('sum-paid-count').textContent = `${paidCount} of ${BASE_BILLS.length} items logged`;
+      document.getElementById('sum-unpaid').textContent = `${unpaidCount} item${unpaidCount === 1 ? '' : 's'}`;
+      document.getElementById('sum-upcoming').textContent = upcomingCount;
+      document.getElementById('sum-upcoming-sub').textContent = isCurrentRealMonth ? 'Unpaid due within 7 days' : 'Switch to current month for live alert';
+      document.getElementById('sum-cc').textContent = fmtCurrency(ccTotal);
+      document.getElementById('sum-cc-count').textContent = `${mData.cards.length} custom line${mData.cards.length === 1 ? '' : 's'} this month`;
+      document.getElementById('ledger-total-footer').textContent = `Grand Total Paid: ${fmtCurrency(totalPaid + ccTotal)}`;
+
+      // Wire events
+      tbody.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const id = e.target.dataset.billId;
+          const field = e.target.dataset.field;
+          if (!mData.bills[id]) mData.bills[id] = { amount: '', datePaid: '' };
+          mData.bills[id][field] = e.target.value;
+          saveStore();
+          renderLedger();
+        });
+      });
+
+      tbody.querySelectorAll('.vendor-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openVendorView(btn.dataset.vendorId, btn.dataset.vendorName, false);
+        });
+      });
+
+      ccTbody.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const idx = parseInt(e.target.dataset.ccIdx, 10);
+          const field = e.target.dataset.ccField;
+          mData.cards[idx][field] = e.target.value;
+          saveStore();
+          renderLedger();
+        });
+      });
+
+      ccTbody.querySelectorAll('.vendor-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openVendorView(null, btn.dataset.cardName, true);
+        });
+      });
+
+      ccTbody.querySelectorAll('[data-delete-cc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.deleteCc, 10);
+          mData.cards.splice(idx, 1);
+          saveStore(false);
+          renderLedger();
+        });
+      });
+    }
+
+    function openVendorView(vendorId, vendorName, isCard) {
+      document.getElementById('main-view').classList.add('hidden');
+      document.getElementById('vendor-view').classList.remove('hidden');
+      document.getElementById('vendor-title').textContent = vendorName;
+      document.getElementById('vendor-subtitle').textContent = isCard ? 'Credit Card 12-month payment history' : '12-month billing history & trend';
+
+      // Gather past 12 months ending at currentYear/currentMonth
+      const points = [];
+      for (let i = 11; i >= 0; i--) {
+        const d = new Date(currentYear, currentMonth - i, 1);
+        const y = d.getFullYear();
+        const m = d.getMonth();
+        const key = getMonthKey(y, m);
+        const mData = store.months[key];
+        let amount = 0;
+        let datePaid = '';
+
+        if (mData) {
+          if (!isCard && mData.bills && mData.bills[vendorId]) {
+            amount = parseFloat(mData.bills[vendorId].amount) || 0;
+            datePaid = mData.bills[vendorId].datePaid || '';
+          } else if (isCard && mData.cards) {
+            const matches = mData.cards.filter(c => c.name.toLowerCase() === vendorName.toLowerCase());
+            amount = matches.reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
+            datePaid = matches.map(c => c.datePaid).filter(Boolean).join(', ');
+          }
+        }
+
+        points.push({
+          label: `${MONTH_NAMES[m].slice(0, 3)} '${String(y).slice(2)}`,
+          fullLabel: `${MONTH_NAMES[m]} ${y}`,
+          amount,
+          datePaid
+        });
+      }
+
+      document.getElementById('chart-range-label').textContent = `${points[0].fullLabel} – ${points[11].fullLabel}`;
+
+      const paidPoints = points.filter(p => p.amount > 0);
+      const total = points.reduce((s, p) => s + p.amount, 0);
+      const avg = paidPoints.length ? total / paidPoints.length : 0;
+      const max = Math.max(0, ...points.map(p => p.amount));
+
+      document.getElementById('v-total').textContent = fmtCurrency(total);
+      document.getElementById('v-avg').textContent = fmtCurrency(avg);
+      document.getElementById('v-max').textContent = fmtCurrency(max);
+
+      renderLineChart(points);
+
+      const hTbody = document.getElementById('vendor-history-tbody');
+      hTbody.innerHTML = '';
+      [...points].reverse().forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-weight: 500;">${p.fullLabel}</td>
+          <td class="mono">${p.amount > 0 ? fmtCurrency(p.amount) : '—'}</td>
+          <td class="mono" style="color: var(--ink-muted);">${p.datePaid || '—'}</td>
+          <td><span class="status-pill ${p.amount > 0 ? 'status-paid' : 'status-unpaid'}">${p.amount > 0 ? 'Paid' : 'No Entry'}</span></td>
+        `;
+        hTbody.appendChild(tr);
+      });
+    }
+
+    function renderLineChart(points) {
+      const container = document.getElementById('chart-container');
+      const W = 880, H = 260;
+      const padL = 62, padR = 24, padT = 20, padB = 40;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(100, ...points.map(p => p.amount)) * 1.15;
+      const stepX = plotW / (points.length - 1);
+
+      const coords = points.map((p, i) => ({
+        x: padL + i * stepX,
+        y: padT + plotH - (p.amount / maxVal) * plotH,
+        ...p
+      }));
+
+      const pathD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const areaD = `${pathD} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      let gridLines = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxVal / 4) * g;
+        const y = padT + plotH - (val / maxVal) * plotH;
+        gridLines += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2DFD7" stroke-dasharray="3,3" />
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#8C8E87">$${Math.round(val)}</text>
+        `;
+      }
+
+      let xLabels = coords.map(c =>
+        `<text x="${c.x}" y="${H - 12}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5F615C">${c.label}</text>`
+      ).join('');
+
+      let dots = coords.map(c =>
+        `<circle cx="${c.x}" cy="${c.y}" r="${c.amount > 0 ? 4.5 : 3}" fill="${c.amount > 0 ? '#2C5E4F' : '#C9C5BA'}" stroke="#FFFFFF" stroke-width="1.5">
+           <title>${c.fullLabel}: ${fmtCurrency(c.amount)}</title>
+         </circle>`
+      ).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width: 100%; height: auto; min-width: 580px; display: block;">
+          ${gridLines}
+          <path d="${areaD}" fill="#2C5E4F" opacity="0.08" />
+          <path d="${pathD}" fill="none" stroke="#2C5E4F" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" />
+          ${dots}
+          ${xLabels}
+        </svg>
+      `;
+    }
+
+    // Navigation & Actions
+    document.getElementById('prev-month').addEventListener('click', () => {
+      currentMonth--;
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      renderLedger();
+    });
+
+    document.getElementById('next-month').addEventListener('click', () => {
+      currentMonth++;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      renderLedger();
+    });
+
+    document.getElementById('back-to-ledger').addEventListener('click', () => {
+      document.getElementById('vendor-view').classList.add('hidden');
+      document.getElementById('main-view').classList.remove('hidden');
+    });
+
+    document.getElementById('add-cc-btn').addEventListener('click', () => {
+      const nameEl = document.getElementById('new-cc-name');
+      const dueEl = document.getElementById('new-cc-due');
+      const name = nameEl.value.trim();
+      if (!name) return;
+      const mData = getMonthData(currentYear, currentMonth);
+      mData.cards.push({ name, dueLabel: dueEl.value.trim(), amount: '', datePaid: '' });
+      nameEl.value = '';
+      dueEl.value = '';
+      saveStore(false);
+      renderLedger();
+    });
+
+    // Export / Import Backup
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `monthly-ledger-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported');
+    });
+
+    document.getElementById('import-btn').addEventListener('click', () => {
+      document.getElementById('import-file').click();
+    });
+
+    document.getElementById('import-file').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.months) {
+            store = parsed;
+            saveStore(false);
+            renderLedger();
+          }
+        } catch (err) {
+          showToast('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    renderLedger();
+  </script>
+</body>
+</html>
