@@ -41,7 +41,7 @@
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
     .container {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 40px 24px 80px;
     }
@@ -115,18 +115,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      font-size: 0.825rem;
+      font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .btn:hover { background: var(--surface-subtle); border-color: var(--ink-faint); }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.74rem;
+    }
 
     .btn-primary {
       background: var(--ink);
@@ -139,36 +144,36 @@
     /* Summary Bar */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
     }
 
     .summary-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 18px 20px;
+      padding: 16px 18px;
     }
 
     .summary-card .label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .summary-card .value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.55rem;
+      font-size: 1.4rem;
       font-weight: 500;
       color: var(--ink);
     }
 
     .summary-card .sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--ink-faint);
       margin-top: 4px;
     }
@@ -190,9 +195,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 20px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border);
       background: var(--surface-subtle);
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .ledger-header h2 {
@@ -200,6 +207,12 @@
       font-size: 1.2rem;
       font-weight: 500;
       color: var(--ink);
+    }
+
+    .ledger-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .table-wrap { overflow-x: auto; }
@@ -211,21 +224,21 @@
     }
 
     th {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--ink-muted);
       font-weight: 600;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
       white-space: nowrap;
     }
 
     td {
-      padding: 11px 16px;
+      padding: 9px 14px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       vertical-align: middle;
     }
 
@@ -234,9 +247,9 @@
 
     .due-cell {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
-      width: 90px;
+      width: 72px;
       white-space: nowrap;
     }
 
@@ -249,7 +262,6 @@
       color: var(--ink);
       cursor: pointer;
       text-align: left;
-      text-decoration: none;
       border-bottom: 1px dashed var(--border-strong);
       transition: all 0.15s;
     }
@@ -263,39 +275,39 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      width: 135px;
+      width: 122px;
     }
 
     .input-prefix {
       position: absolute;
-      left: 10px;
+      left: 9px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--ink-faint);
       pointer-events: none;
     }
 
     input[type="number"], input[type="date"], input[type="text"] {
       width: 100%;
-      padding: 7px 10px;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 5px;
       background: var(--bg);
       color: var(--ink);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       transition: border-color 0.15s, background 0.15s;
     }
 
     input[type="number"] {
       font-family: 'JetBrains Mono', monospace;
-      padding-left: 22px;
+      padding-left: 20px;
       text-align: right;
     }
 
     input[type="date"] {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      width: 145px;
+      font-size: 0.78rem;
+      width: 138px;
     }
 
     input:focus {
@@ -307,10 +319,10 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
       white-space: nowrap;
     }
@@ -325,25 +337,29 @@
       border: none;
       color: var(--ink-faint);
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 4px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1;
     }
 
     .delete-row-btn:hover { color: var(--terracotta); background: var(--terracotta-bg); }
 
-    /* Add Credit Card Form */
-    .add-cc-bar {
+    /* Inline Add Row Bar */
+    .add-row-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 20px;
+      gap: 8px;
+      padding: 12px 20px;
       background: var(--surface-subtle);
       border-top: 1px solid var(--border);
       align-items: center;
     }
 
-    .add-cc-bar input[type="text"] { max-width: 240px; background: var(--surface); }
+    .add-row-bar input[type="text"] {
+      max-width: 220px;
+      background: var(--surface);
+    }
 
     /* Vendor History View */
     .hidden { display: none !important; }
@@ -421,12 +437,12 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 680px) {
-      .container { padding: 24px 14px 60px; }
+    @media (max-width: 720px) {
+      .container { padding: 24px 12px 60px; }
       header { align-items: flex-start; }
       .brand h1 { font-size: 1.75rem; }
-      input[type="date"] { width: 130px; }
-      .input-wrap { width: 112px; }
+      input[type="date"] { width: 128px; }
+      .input-wrap { width: 104px; }
     }
   </style>
 </head>
@@ -437,7 +453,7 @@
       <header>
         <div class="brand">
           <h1>Monthly Ledger</h1>
-          <p>Personal bill &amp; expense tracker · Click any vendor for 12-month history</p>
+          <p>Personal income &amp; bill tracker · Click any line item for 12-month history</p>
         </div>
         <div class="header-controls">
           <div class="month-nav">
@@ -454,24 +470,57 @@
       <!-- Summary Bar -->
       <section class="summary-grid" aria-label="Monthly Summary">
         <div class="summary-card">
-          <div class="label">Total Paid</div>
-          <div class="value val-green" id="sum-paid">$0.00</div>
-          <div class="sub" id="sum-paid-count">0 of 17 items logged</div>
+          <div class="label">Actual Income</div>
+          <div class="value val-green" id="sum-income-actual">$0.00</div>
+          <div class="sub" id="sum-income-expected">Expected: $0.00</div>
         </div>
         <div class="summary-card">
-          <div class="label">Remaining / Unpaid</div>
-          <div class="value" id="sum-unpaid">17 items</div>
-          <div class="sub">Standard bills &amp; entries</div>
+          <div class="label">Bills &amp; Cards Paid</div>
+          <div class="value" id="sum-paid">$0.00</div>
+          <div class="sub" id="sum-expected-bills">Expected: $0.00</div>
         </div>
         <div class="summary-card">
-          <div class="label">Upcoming Due (7 Days)</div>
+          <div class="label">Net Cash Flow</div>
+          <div class="value" id="sum-net">$0.00</div>
+          <div class="sub" id="sum-net-sub">Actual income minus paid</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Remaining / Upcoming</div>
           <div class="value val-amber" id="sum-upcoming">0</div>
-          <div class="sub" id="sum-upcoming-sub">Within next 7 days</div>
+          <div class="sub" id="sum-unpaid-sub">0 unpaid bills &amp; cards</div>
         </div>
-        <div class="summary-card">
-          <div class="label">Credit Card Payments</div>
-          <div class="value" id="sum-cc">$0.00</div>
-          <div class="sub" id="sum-cc-count">0 custom lines this month</div>
+      </section>
+
+      <!-- Income Section -->
+      <section class="ledger-card">
+        <div class="ledger-header">
+          <h2>Monthly Income</h2>
+          <div class="ledger-header-actions">
+            <span style="font-size: 0.76rem; color: var(--ink-muted);" id="save-indicator">Auto-saved locally</span>
+            <button class="btn btn-sm" id="toggle-add-income">+ Add Income</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Source</th>
+                <th>Expected</th>
+                <th>Actual</th>
+                <th>Date Received</th>
+                <th>Status</th>
+                <th style="width: 40px;"></th>
+              </tr>
+            </thead>
+            <tbody id="income-tbody"></tbody>
+          </table>
+        </div>
+        <div class="add-row-bar hidden" id="add-income-bar">
+          <input type="text" id="new-income-name" placeholder="Income source name" />
+          <input type="text" id="new-income-due" placeholder="Expected day (e.g., 15th)" style="max-width: 170px;" />
+          <button class="btn btn-primary btn-sm" id="confirm-add-income">Add Line</button>
+          <button class="btn btn-sm" id="cancel-add-income">Cancel</button>
         </div>
       </section>
 
@@ -479,7 +528,9 @@
       <section class="ledger-card">
         <div class="ledger-header">
           <h2>Monthly Bills &amp; Household Expenses</h2>
-          <span style="font-size: 0.78rem; color: var(--ink-muted);" id="save-indicator">Auto-saved locally</span>
+          <div class="ledger-header-actions">
+            <button class="btn btn-sm" id="toggle-add-bill">+ Add Bill</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -487,13 +538,21 @@
               <tr>
                 <th>Due</th>
                 <th>Vendor</th>
-                <th>Amount Paid</th>
+                <th>Expected</th>
+                <th>Actual</th>
                 <th>Date Paid</th>
                 <th>Status</th>
+                <th style="width: 40px;"></th>
               </tr>
             </thead>
             <tbody id="bills-tbody"></tbody>
           </table>
+        </div>
+        <div class="add-row-bar hidden" id="add-bill-bar">
+          <input type="text" id="new-bill-name" placeholder="Vendor / bill name" />
+          <input type="text" id="new-bill-due" placeholder="Due date (e.g., 15th)" style="max-width: 160px;" />
+          <button class="btn btn-primary btn-sm" id="confirm-add-bill">Add Bill</button>
+          <button class="btn btn-sm" id="cancel-add-bill">Cancel</button>
         </div>
       </section>
 
@@ -501,27 +560,31 @@
       <section class="ledger-card">
         <div class="ledger-header">
           <h2>Credit Card Payments</h2>
-          <span style="font-size: 0.78rem; color: var(--ink-muted);">Custom lines for this month</span>
+          <div class="ledger-header-actions">
+            <button class="btn btn-sm" id="toggle-add-cc">+ Add Card</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Due / Ref</th>
+                <th>Due</th>
                 <th>Card Name</th>
-                <th>Amount Paid</th>
+                <th>Expected</th>
+                <th>Actual</th>
                 <th>Date Paid</th>
                 <th>Status</th>
-                <th style="width: 48px;"></th>
+                <th style="width: 40px;"></th>
               </tr>
             </thead>
             <tbody id="cc-tbody"></tbody>
           </table>
         </div>
-        <div class="add-cc-bar">
-          <input type="text" id="new-cc-name" placeholder="Card name (e.g., Chase Sapphire)" />
-          <input type="text" id="new-cc-due" placeholder="Due date (e.g., 15th)" style="max-width: 150px;" />
-          <button class="btn btn-primary" id="add-cc-btn">+ Add Card Line</button>
+        <div class="add-row-bar hidden" id="add-cc-bar">
+          <input type="text" id="new-cc-name" placeholder="Card name (e.g., Discover)" />
+          <input type="text" id="new-cc-due" placeholder="Due date (e.g., 22nd)" style="max-width: 160px;" />
+          <button class="btn btn-primary btn-sm" id="confirm-add-cc">Add Card</button>
+          <button class="btn btn-sm" id="cancel-add-cc">Cancel</button>
         </div>
       </section>
 
@@ -531,35 +594,35 @@
       </footer>
     </div>
 
-    <!-- Vendor History View -->
+    <!-- Vendor / Income History View -->
     <div id="vendor-view" class="hidden">
       <button class="back-link" id="back-to-ledger">&larr; Back to Monthly Ledger</button>
       <header style="margin-bottom: 24px;">
         <div class="brand">
           <h1 id="vendor-title">Vendor Name</h1>
-          <p id="vendor-subtitle">12-month payment history &amp; trend</p>
+          <p id="vendor-subtitle">12-month history &amp; trend</p>
         </div>
       </header>
 
       <section class="summary-grid">
         <div class="summary-card">
-          <div class="label">12-Month Total</div>
+          <div class="label">12-Month Actual Total</div>
           <div class="value" id="v-total">$0.00</div>
         </div>
         <div class="summary-card">
           <div class="label">Monthly Average</div>
           <div class="value" id="v-avg">$0.00</div>
-          <div class="sub">Across months with payments</div>
+          <div class="sub">Across months with entries</div>
         </div>
         <div class="summary-card">
-          <div class="label">Highest Payment</div>
+          <div class="label">Highest Month</div>
           <div class="value val-amber" id="v-max">$0.00</div>
         </div>
       </section>
 
       <section class="chart-box">
         <div class="chart-header">
-          <h3>Past 12 Months</h3>
+          <h3>Past 12 Months (Actual)</h3>
           <span style="font-size: 0.78rem; color: var(--ink-muted);" id="chart-range-label"></span>
         </div>
         <div class="chart-svg-wrap" id="chart-container"></div>
@@ -567,15 +630,16 @@
 
       <section class="ledger-card">
         <div class="ledger-header">
-          <h2>Payment Log</h2>
+          <h2>History Log</h2>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Billing Month</th>
-                <th>Amount Paid</th>
-                <th>Date Paid</th>
+                <th>Month</th>
+                <th>Expected</th>
+                <th>Actual</th>
+                <th>Date</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -589,35 +653,44 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const BASE_BILLS = [
-      { id: 'tva-mortgage', dueDay: 1, dueLabel: '1st', vendor: 'TVA (Mortgage)' },
-      { id: 'cross-country-mortgage', dueDay: 1, dueLabel: '1st', vendor: 'Cross Country Mortgage' },
-      { id: 'hbo-max', dueDay: 6, dueLabel: '6th', vendor: 'HBO MAX' },
-      { id: 'youtube-premium', dueDay: 6, dueLabel: '6th', vendor: 'YouTube Premium' },
-      { id: 'netflix', dueDay: 6, dueLabel: '6th', vendor: 'Netflix' },
-      { id: 'farm-bureau-life', dueDay: 7, dueLabel: '7th', vendor: 'Farm Bureau Life Insurance' },
-      { id: 'kub-electric', dueDay: 10, dueLabel: '10th', vendor: 'KUB (Electric)' },
-      { id: 'kub-fiber', dueDay: 13, dueLabel: '13th', vendor: 'KUB (Fiber)' },
-      { id: 'west-knox-utility', dueDay: 20, dueLabel: '20th', vendor: 'West Knox Utility District' },
-      { id: 'progressive-car', dueDay: 24, dueLabel: '24th', vendor: 'Progressive Car' },
-      { id: 't-mobile', dueDay: 24, dueLabel: '24th', vendor: 'T-Mobile' },
-      { id: 'youtube-tv', dueDay: 27, dueLabel: '27th', vendor: 'YouTube TV' },
-      { id: 'waste-management', dueDay: 30, dueLabel: '30th', vendor: 'Waste Management' },
-      { id: 'groceries-1', dueDay: null, dueLabel: '—', vendor: 'Groceries (1)' },
-      { id: 'groceries-2', dueDay: null, dueLabel: '—', vendor: 'Groceries (2)' },
-      { id: 'gas-1', dueDay: null, dueLabel: '—', vendor: 'Gas (1)' },
-      { id: 'gas-2', dueDay: null, dueLabel: '—', vendor: 'Gas (2)' },
+    const DEFAULT_INCOME = [
+      { id: 'sys-improvements-1', dueDay: null, dueLabel: '—', name: 'System Improvements (1)' },
+      { id: 'sys-improvements-2', dueDay: null, dueLabel: '—', name: 'System Improvements (2)' },
     ];
 
-    const STORAGE_KEY = 'monthly_ledger_data_v1';
+    const DEFAULT_BILLS = [
+      { id: 'tva-mortgage', dueDay: 1, dueLabel: '1st', name: 'TVA (Mortgage)' },
+      { id: 'cross-country-mortgage', dueDay: 1, dueLabel: '1st', name: 'Cross Country Mortgage' },
+      { id: 'hbo-max', dueDay: 6, dueLabel: '6th', name: 'HBO MAX' },
+      { id: 'youtube-premium', dueDay: 6, dueLabel: '6th', name: 'YouTube Premium' },
+      { id: 'netflix', dueDay: 6, dueLabel: '6th', name: 'Netflix' },
+      { id: 'farm-bureau-life', dueDay: 7, dueLabel: '7th', name: 'Farm Bureau Life Insurance' },
+      { id: 'kub-electric', dueDay: 10, dueLabel: '10th', name: 'KUB (Electric)' },
+      { id: 'kub-fiber', dueDay: 13, dueLabel: '13th', name: 'KUB (Fiber)' },
+      { id: 'west-knox-utility', dueDay: 20, dueLabel: '20th', name: 'West Knox Utility District' },
+      { id: 'progressive-car', dueDay: 24, dueLabel: '24th', name: 'Progressive Car' },
+      { id: 't-mobile', dueDay: 24, dueLabel: '24th', name: 'T-Mobile' },
+      { id: 'youtube-tv', dueDay: 27, dueLabel: '27th', name: 'YouTube TV' },
+      { id: 'waste-management', dueDay: 30, dueLabel: '30th', name: 'Waste Management' },
+      { id: 'groceries', dueDay: null, dueLabel: '—', name: 'Groceries' },
+      { id: 'gas', dueDay: null, dueLabel: '—', name: 'Gas' },
+    ];
+
+    const DEFAULT_CARDS = [
+      { id: 'chase-marriott', dueDay: 4, dueLabel: '4th', name: 'Chase (Marriott)' },
+      { id: 'amex', dueDay: 11, dueLabel: '11th', name: 'AMEX' },
+      { id: 'paypal', dueDay: 15, dueLabel: '15th', name: 'PayPal' },
+      { id: 'chase-amazon', dueDay: 18, dueLabel: '18th', name: 'Chase (Amazon)' },
+    ];
+
+    const STORAGE_KEY = 'monthly_ledger_data_v2';
     const MONTH_NAMES = [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
 
-    // Default start: December 2026
     let currentYear = 2026;
-    let currentMonth = 11; // 0-indexed (11 = December)
+    let currentMonth = 11; // December 2026
     let store = loadStore();
 
     function loadStore() {
@@ -625,7 +698,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { months: {} };
+      return {
+        config: {
+          income: structuredClone(DEFAULT_INCOME),
+          bills: structuredClone(DEFAULT_BILLS),
+          cards: structuredClone(DEFAULT_CARDS),
+        },
+        months: {}
+      };
     }
 
     function saveStore(silent = true) {
@@ -644,7 +724,7 @@
     function getMonthData(year, month) {
       const key = getMonthKey(year, month);
       if (!store.months[key]) {
-        store.months[key] = { bills: {}, cards: [] };
+        store.months[key] = { income: {}, bills: {}, cards: {} };
       }
       return store.months[key];
     }
@@ -655,6 +735,13 @@
       return num.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
     }
 
+    function parseDueDay(label) {
+      const m = String(label || '').match(/\d+/);
+      if (!m) return null;
+      const d = parseInt(m[0], 10);
+      return (d >= 1 && d <= 31) ? d : null;
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -662,136 +749,100 @@
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    function getBillStatus(bill, entry) {
-      const hasAmount = entry && entry.amount !== '' && entry.amount !== undefined && parseFloat(entry.amount) > 0;
-      const hasDate = entry && entry.datePaid;
-      if (hasAmount || hasDate) {
-        return { label: 'Paid', cls: 'status-paid' };
+    function getItemStatus(item, entry, isIncome) {
+      const hasActual = entry && entry.actual !== '' && entry.actual !== undefined && parseFloat(entry.actual) > 0;
+      const hasDate = entry && entry.date;
+      if (hasActual || hasDate) {
+        return { label: isIncome ? 'Received' : 'Paid', cls: 'status-paid' };
       }
-      if (!bill.dueDay) return { label: 'Unpaid', cls: 'status-unpaid' };
+      if (!item.dueDay) return { label: isIncome ? 'Pending' : 'Unpaid', cls: 'status-unpaid' };
 
       const today = new Date();
       if (today.getFullYear() === currentYear && today.getMonth() === currentMonth) {
-        const diff = bill.dueDay - today.getDate();
-        if (diff < 0) return { label: 'Past Due', cls: 'status-overdue' };
+        const diff = item.dueDay - today.getDate();
+        if (diff < 0) return { label: isIncome ? 'Expected' : 'Past Due', cls: isIncome ? 'status-upcoming' : 'status-overdue' };
         if (diff <= 7) return { label: `Due in ${diff}d`, cls: 'status-upcoming' };
       }
-      return { label: 'Unpaid', cls: 'status-unpaid' };
+      return { label: isIncome ? 'Pending' : 'Unpaid', cls: 'status-unpaid' };
     }
 
-    function renderLedger() {
-      document.getElementById('current-month-label').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
-      const mData = getMonthData(currentYear, currentMonth);
-
-      // Bills Table
-      const tbody = document.getElementById('bills-tbody');
+    function renderSectionRows(tbodyId, list, dataMap, category) {
+      const tbody = document.getElementById(tbodyId);
       tbody.innerHTML = '';
-
-      let totalPaid = 0;
-      let paidCount = 0;
+      const isIncome = category === 'income';
+      let sumExpected = 0;
+      let sumActual = 0;
+      let unpaidCount = 0;
       let upcomingCount = 0;
 
       const today = new Date();
       const isCurrentRealMonth = (today.getFullYear() === currentYear && today.getMonth() === currentMonth);
 
-      BASE_BILLS.forEach(bill => {
-        const entry = mData.bills[bill.id] || { amount: '', datePaid: '' };
-        const amt = parseFloat(entry.amount);
-        const isPaid = (!isNaN(amt) && amt > 0) || Boolean(entry.datePaid);
-        if (!isNaN(amt) && amt > 0) totalPaid += amt;
-        if (isPaid) paidCount++;
+      if (list.length === 0) {
+        const emptyTr = document.createElement('tr');
+        emptyTr.innerHTML = `<td colspan="7" style="color: var(--ink-faint); font-style: italic; text-align: center; padding: 16px;">No items in this section yet.</td>`;
+        tbody.appendChild(emptyTr);
+        return { sumExpected, sumActual, unpaidCount, upcomingCount };
+      }
 
-        const status = getBillStatus(bill, entry);
-        if (!isPaid && bill.dueDay && isCurrentRealMonth) {
-          const diff = bill.dueDay - today.getDate();
-          if (diff >= 0 && diff <= 7) upcomingCount++;
+      list.forEach(item => {
+        const entry = dataMap[item.id] || { expected: '', actual: '', date: '' };
+        const exp = parseFloat(entry.expected);
+        const act = parseFloat(entry.actual);
+        if (!isNaN(exp) && exp > 0) sumExpected += exp;
+        if (!isNaN(act) && act > 0) sumActual += act;
+
+        const isDone = (!isNaN(act) && act > 0) || Boolean(entry.date);
+        if (!isDone) {
+          unpaidCount++;
+          if (item.dueDay && isCurrentRealMonth) {
+            const diff = item.dueDay - today.getDate();
+            if (diff >= 0 && diff <= 7) upcomingCount++;
+          }
         }
 
+        const status = getItemStatus(item, entry, isIncome);
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td class="due-cell">${bill.dueLabel}</td>
+          <td class="due-cell">${item.dueLabel || '—'}</td>
           <td>
-            <button class="vendor-btn" data-vendor-id="${bill.id}" data-vendor-name="${bill.vendor}">
-              ${bill.vendor}
+            <button class="vendor-btn" data-cat="${category}" data-id="${item.id}" data-name="${item.name}">
+              ${item.name}
             </button>
           </td>
           <td>
             <div class="input-wrap">
               <span class="input-prefix">$</span>
-              <input type="number" step="0.01" min="0" placeholder="0.00" value="${entry.amount || ''}" data-bill-id="${bill.id}" data-field="amount" />
+              <input type="number" step="0.01" min="0" placeholder="0.00" value="${entry.expected || ''}" data-cat="${category}" data-id="${item.id}" data-field="expected" />
             </div>
           </td>
           <td>
-            <input type="date" value="${entry.datePaid || ''}" data-bill-id="${bill.id}" data-field="datePaid" />
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" step="0.01" min="0" placeholder="0.00" value="${entry.actual || ''}" data-cat="${category}" data-id="${item.id}" data-field="actual" />
+            </div>
+          </td>
+          <td>
+            <input type="date" value="${entry.date || ''}" data-cat="${category}" data-id="${item.id}" data-field="date" />
           </td>
           <td>
             <span class="status-pill ${status.cls}">${status.label}</span>
+          </td>
+          <td>
+            <button class="delete-row-btn" data-del-cat="${category}" data-del-id="${item.id}" title="Remove line">&times;</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
 
-      // Credit Cards Table
-      const ccTbody = document.getElementById('cc-tbody');
-      ccTbody.innerHTML = '';
-      let ccTotal = 0;
-
-      if (mData.cards.length === 0) {
-        const emptyTr = document.createElement('tr');
-        emptyTr.innerHTML = `<td colspan="6" style="color: var(--ink-faint); font-style: italic; text-align: center; padding: 18px;">No credit card payments added for ${MONTH_NAMES[currentMonth]}.</td>`;
-        ccTbody.appendChild(emptyTr);
-      } else {
-        mData.cards.forEach((card, idx) => {
-          const amt = parseFloat(card.amount);
-          if (!isNaN(amt) && amt > 0) ccTotal += amt;
-          const isPaid = (!isNaN(amt) && amt > 0) || Boolean(card.datePaid);
-
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td class="due-cell">${card.dueLabel || '—'}</td>
-            <td>
-              <button class="vendor-btn" data-card-name="${card.name}">
-                ${card.name}
-              </button>
-            </td>
-            <td>
-              <div class="input-wrap">
-                <span class="input-prefix">$</span>
-                <input type="number" step="0.01" min="0" placeholder="0.00" value="${card.amount || ''}" data-cc-idx="${idx}" data-cc-field="amount" />
-              </div>
-            </td>
-            <td>
-              <input type="date" value="${card.datePaid || ''}" data-cc-idx="${idx}" data-cc-field="datePaid" />
-            </td>
-            <td>
-              <span class="status-pill ${isPaid ? 'status-paid' : 'status-unpaid'}">${isPaid ? 'Paid' : 'Unpaid'}</span>
-            </td>
-            <td>
-              <button class="delete-row-btn" data-delete-cc="${idx}" title="Remove line">&times;</button>
-            </td>
-          `;
-          ccTbody.appendChild(tr);
-        });
-      }
-
-      // Summary Bar Update
-      const unpaidCount = BASE_BILLS.length - paidCount;
-      document.getElementById('sum-paid').textContent = fmtCurrency(totalPaid);
-      document.getElementById('sum-paid-count').textContent = `${paidCount} of ${BASE_BILLS.length} items logged`;
-      document.getElementById('sum-unpaid').textContent = `${unpaidCount} item${unpaidCount === 1 ? '' : 's'}`;
-      document.getElementById('sum-upcoming').textContent = upcomingCount;
-      document.getElementById('sum-upcoming-sub').textContent = isCurrentRealMonth ? 'Unpaid due within 7 days' : 'Switch to current month for live alert';
-      document.getElementById('sum-cc').textContent = fmtCurrency(ccTotal);
-      document.getElementById('sum-cc-count').textContent = `${mData.cards.length} custom line${mData.cards.length === 1 ? '' : 's'} this month`;
-      document.getElementById('ledger-total-footer').textContent = `Grand Total Paid: ${fmtCurrency(totalPaid + ccTotal)}`;
-
-      // Wire events
       tbody.querySelectorAll('input').forEach(inp => {
         inp.addEventListener('change', e => {
-          const id = e.target.dataset.billId;
+          const id = e.target.dataset.id;
           const field = e.target.dataset.field;
-          if (!mData.bills[id]) mData.bills[id] = { amount: '', datePaid: '' };
-          mData.bills[id][field] = e.target.value;
+          const cat = e.target.dataset.cat;
+          const mData = getMonthData(currentYear, currentMonth);
+          if (!mData[cat][id]) mData[cat][id] = { expected: '', actual: '', date: '' };
+          mData[cat][id][field] = e.target.value;
           saveStore();
           renderLedger();
         });
@@ -799,43 +850,60 @@
 
       tbody.querySelectorAll('.vendor-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          openVendorView(btn.dataset.vendorId, btn.dataset.vendorName, false);
+          openVendorView(btn.dataset.cat, btn.dataset.id, btn.dataset.name);
         });
       });
 
-      ccTbody.querySelectorAll('input').forEach(inp => {
-        inp.addEventListener('change', e => {
-          const idx = parseInt(e.target.dataset.ccIdx, 10);
-          const field = e.target.dataset.ccField;
-          mData.cards[idx][field] = e.target.value;
-          saveStore();
-          renderLedger();
-        });
-      });
-
-      ccTbody.querySelectorAll('.vendor-btn').forEach(btn => {
+      tbody.querySelectorAll('.delete-row-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          openVendorView(null, btn.dataset.cardName, true);
-        });
-      });
-
-      ccTbody.querySelectorAll('[data-delete-cc]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = parseInt(btn.dataset.deleteCc, 10);
-          mData.cards.splice(idx, 1);
+          const cat = btn.dataset.delCat;
+          const id = btn.dataset.delId;
+          store.config[cat] = store.config[cat].filter(x => x.id !== id);
           saveStore(false);
           renderLedger();
         });
       });
+
+      return { sumExpected, sumActual, unpaidCount, upcomingCount };
     }
 
-    function openVendorView(vendorId, vendorName, isCard) {
+    function renderLedger() {
+      document.getElementById('current-month-label').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+      const mData = getMonthData(currentYear, currentMonth);
+
+      const incStats = renderSectionRows('income-tbody', store.config.income, mData.income, 'income');
+      const billStats = renderSectionRows('bills-tbody', store.config.bills, mData.bills, 'bills');
+      const ccStats = renderSectionRows('cc-tbody', store.config.cards, mData.cards, 'cards');
+
+      const totalExpOut = billStats.sumExpected + ccStats.sumExpected;
+      const totalActOut = billStats.sumActual + ccStats.sumActual;
+      const netCash = incStats.sumActual - totalActOut;
+      const totalUnpaid = billStats.unpaidCount + ccStats.unpaidCount;
+      const totalUpcoming = billStats.upcomingCount + ccStats.upcomingCount;
+
+      document.getElementById('sum-income-actual').textContent = fmtCurrency(incStats.sumActual);
+      document.getElementById('sum-income-expected').textContent = `Expected: ${fmtCurrency(incStats.sumExpected)}`;
+
+      document.getElementById('sum-paid').textContent = fmtCurrency(totalActOut);
+      document.getElementById('sum-expected-bills').textContent = `Expected: ${fmtCurrency(totalExpOut)}`;
+
+      const netEl = document.getElementById('sum-net');
+      netEl.textContent = fmtCurrency(netCash);
+      netEl.className = 'value ' + (netCash > 0 ? 'val-green' : netCash < 0 ? 'val-terracotta' : '');
+      document.getElementById('sum-net-sub').textContent = `Exp. Net: ${fmtCurrency(incStats.sumExpected - totalExpOut)}`;
+
+      document.getElementById('sum-upcoming').textContent = totalUpcoming;
+      document.getElementById('sum-unpaid-sub').textContent = `${totalUnpaid} unpaid bill${totalUnpaid === 1 ? '' : 's'} & card${totalUnpaid === 1 ? '' : 's'}`;
+      document.getElementById('ledger-total-footer').textContent = `Grand Total Paid: ${fmtCurrency(totalActOut)}`;
+    }
+
+    function openVendorView(category, itemId, itemName) {
       document.getElementById('main-view').classList.add('hidden');
       document.getElementById('vendor-view').classList.remove('hidden');
-      document.getElementById('vendor-title').textContent = vendorName;
-      document.getElementById('vendor-subtitle').textContent = isCard ? 'Credit Card 12-month payment history' : '12-month billing history & trend';
+      document.getElementById('vendor-title').textContent = itemName;
+      document.getElementById('vendor-subtitle').textContent =
+        category === 'income' ? '12-month income history & trend' : '12-month payment history & trend';
 
-      // Gather past 12 months ending at currentYear/currentMonth
       const points = [];
       for (let i = 11; i >= 0; i--) {
         const d = new Date(currentYear, currentMonth - i, 1);
@@ -843,34 +911,24 @@
         const m = d.getMonth();
         const key = getMonthKey(y, m);
         const mData = store.months[key];
-        let amount = 0;
-        let datePaid = '';
-
-        if (mData) {
-          if (!isCard && mData.bills && mData.bills[vendorId]) {
-            amount = parseFloat(mData.bills[vendorId].amount) || 0;
-            datePaid = mData.bills[vendorId].datePaid || '';
-          } else if (isCard && mData.cards) {
-            const matches = mData.cards.filter(c => c.name.toLowerCase() === vendorName.toLowerCase());
-            amount = matches.reduce((s, c) => s + (parseFloat(c.amount) || 0), 0);
-            datePaid = matches.map(c => c.datePaid).filter(Boolean).join(', ');
-          }
-        }
-
+        const entry = (mData && mData[category] && mData[category][itemId]) || {};
+        const expected = parseFloat(entry.expected) || 0;
+        const actual = parseFloat(entry.actual) || 0;
         points.push({
           label: `${MONTH_NAMES[m].slice(0, 3)} '${String(y).slice(2)}`,
           fullLabel: `${MONTH_NAMES[m]} ${y}`,
-          amount,
-          datePaid
+          expected,
+          actual,
+          date: entry.date || ''
         });
       }
 
       document.getElementById('chart-range-label').textContent = `${points[0].fullLabel} – ${points[11].fullLabel}`;
 
-      const paidPoints = points.filter(p => p.amount > 0);
-      const total = points.reduce((s, p) => s + p.amount, 0);
-      const avg = paidPoints.length ? total / paidPoints.length : 0;
-      const max = Math.max(0, ...points.map(p => p.amount));
+      const filled = points.filter(p => p.actual > 0);
+      const total = points.reduce((s, p) => s + p.actual, 0);
+      const avg = filled.length ? total / filled.length : 0;
+      const max = Math.max(0, ...points.map(p => p.actual));
 
       document.getElementById('v-total').textContent = fmtCurrency(total);
       document.getElementById('v-avg').textContent = fmtCurrency(avg);
@@ -884,9 +942,10 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td style="font-weight: 500;">${p.fullLabel}</td>
-          <td class="mono">${p.amount > 0 ? fmtCurrency(p.amount) : '—'}</td>
-          <td class="mono" style="color: var(--ink-muted);">${p.datePaid || '—'}</td>
-          <td><span class="status-pill ${p.amount > 0 ? 'status-paid' : 'status-unpaid'}">${p.amount > 0 ? 'Paid' : 'No Entry'}</span></td>
+          <td class="mono">${p.expected > 0 ? fmtCurrency(p.expected) : '—'}</td>
+          <td class="mono">${p.actual > 0 ? fmtCurrency(p.actual) : '—'}</td>
+          <td class="mono" style="color: var(--ink-muted);">${p.date || '—'}</td>
+          <td><span class="status-pill ${p.actual > 0 ? 'status-paid' : 'status-unpaid'}">${p.actual > 0 ? (category === 'income' ? 'Received' : 'Paid') : 'No Entry'}</span></td>
         `;
         hTbody.appendChild(tr);
       });
@@ -899,12 +958,12 @@
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
-      const maxVal = Math.max(100, ...points.map(p => p.amount)) * 1.15;
+      const maxVal = Math.max(100, ...points.map(p => Math.max(p.actual, p.expected))) * 1.15;
       const stepX = plotW / (points.length - 1);
 
       const coords = points.map((p, i) => ({
         x: padL + i * stepX,
-        y: padT + plotH - (p.amount / maxVal) * plotH,
+        y: padT + plotH - (p.actual / maxVal) * plotH,
         ...p
       }));
 
@@ -921,13 +980,13 @@
         `;
       }
 
-      let xLabels = coords.map(c =>
+      const xLabels = coords.map(c =>
         `<text x="${c.x}" y="${H - 12}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5F615C">${c.label}</text>`
       ).join('');
 
-      let dots = coords.map(c =>
-        `<circle cx="${c.x}" cy="${c.y}" r="${c.amount > 0 ? 4.5 : 3}" fill="${c.amount > 0 ? '#2C5E4F' : '#C9C5BA'}" stroke="#FFFFFF" stroke-width="1.5">
-           <title>${c.fullLabel}: ${fmtCurrency(c.amount)}</title>
+      const dots = coords.map(c =>
+        `<circle cx="${c.x}" cy="${c.y}" r="${c.actual > 0 ? 4.5 : 3}" fill="${c.actual > 0 ? '#2C5E4F' : '#C9C5BA'}" stroke="#FFFFFF" stroke-width="1.5">
+           <title>${c.fullLabel}: ${fmtCurrency(c.actual)}</title>
          </circle>`
       ).join('');
 
@@ -942,7 +1001,47 @@
       `;
     }
 
-    // Navigation & Actions
+    // Helper to wire add/cancel toggle bars
+    function setupAddBar(category, toggleId, barId, nameId, dueId, confirmId, cancelId) {
+      const bar = document.getElementById(barId);
+      const nameEl = document.getElementById(nameId);
+      const dueEl = document.getElementById(dueId);
+
+      document.getElementById(toggleId).addEventListener('click', () => {
+        bar.classList.toggle('hidden');
+        if (!bar.classList.contains('hidden')) nameEl.focus();
+      });
+
+      document.getElementById(cancelId).addEventListener('click', () => {
+        bar.classList.add('hidden');
+        nameEl.value = '';
+        dueEl.value = '';
+      });
+
+      document.getElementById(confirmId).addEventListener('click', () => {
+        const name = nameEl.value.trim();
+        if (!name) return;
+        const dueLabel = dueEl.value.trim() || '—';
+        const id = `${category}-${Date.now()}`;
+        store.config[category].push({
+          id,
+          name,
+          dueLabel,
+          dueDay: parseDueDay(dueLabel)
+        });
+        nameEl.value = '';
+        dueEl.value = '';
+        bar.classList.add('hidden');
+        saveStore(false);
+        renderLedger();
+      });
+    }
+
+    setupAddBar('income', 'toggle-add-income', 'add-income-bar', 'new-income-name', 'new-income-due', 'confirm-add-income', 'cancel-add-income');
+    setupAddBar('bills', 'toggle-add-bill', 'add-bill-bar', 'new-bill-name', 'new-bill-due', 'confirm-add-bill', 'cancel-add-bill');
+    setupAddBar('cards', 'toggle-add-cc', 'add-cc-bar', 'new-cc-name', 'new-cc-due', 'confirm-add-cc', 'cancel-add-cc');
+
+    // Navigation
     document.getElementById('prev-month').addEventListener('click', () => {
       currentMonth--;
       if (currentMonth < 0) { currentMonth = 11; currentYear--; }
@@ -958,19 +1057,6 @@
     document.getElementById('back-to-ledger').addEventListener('click', () => {
       document.getElementById('vendor-view').classList.add('hidden');
       document.getElementById('main-view').classList.remove('hidden');
-    });
-
-    document.getElementById('add-cc-btn').addEventListener('click', () => {
-      const nameEl = document.getElementById('new-cc-name');
-      const dueEl = document.getElementById('new-cc-due');
-      const name = nameEl.value.trim();
-      if (!name) return;
-      const mData = getMonthData(currentYear, currentMonth);
-      mData.cards.push({ name, dueLabel: dueEl.value.trim(), amount: '', datePaid: '' });
-      nameEl.value = '';
-      dueEl.value = '';
-      saveStore(false);
-      renderLedger();
     });
 
     // Export / Import Backup
