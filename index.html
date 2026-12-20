@@ -6,7 +6,7 @@
   <title>Monthly Ledger — Budget Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #F8F7F4;
@@ -17,19 +17,28 @@
       --ink-faint: #8C8E87;
       --border: #E2DFD7;
       --border-strong: #C9C5BA;
+
+      /* Editorial Status & Section Accents */
       --green: #2C5E4F;
       --green-bg: #EDF3F0;
-      --amber: #9A6B2F;
-      --amber-bg: #F7F1E8;
+      --green-border: #C4D9D1;
+
       --terracotta: #A64B3C;
       --terracotta-bg: #F8EEEC;
-      --accent: #2C5E4F;
+      --terracotta-border: #E6C7C2;
+
+      --blue: #2B547E;
+      --blue-bg: #EDF2F7;
+      --blue-border: #C3D4E6;
+
+      --amber: #9A6B2F;
+      --amber-bg: #F7F1E8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.5;
@@ -37,8 +46,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .serif { font-family: 'Newsreader', Georgia, serif; }
-    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    button, input, select {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
 
     .container {
       max-width: 1120px;
@@ -59,12 +71,11 @@
     }
 
     .brand h1 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 2.15rem;
-      font-weight: 500;
+      font-size: 2rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .brand p {
@@ -102,8 +113,7 @@
     .month-nav button:hover { background: var(--surface-subtle); }
 
     .month-label {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 500;
       min-width: 148px;
       text-align: center;
@@ -161,15 +171,15 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
     .summary-card .value {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.4rem;
-      font-weight: 500;
+      font-size: 1.45rem;
+      font-weight: 700;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
 
     .summary-card .sub {
@@ -197,16 +207,34 @@
       align-items: center;
       padding: 14px 20px;
       border-bottom: 1px solid var(--border);
-      background: var(--surface-subtle);
       flex-wrap: wrap;
       gap: 10px;
     }
 
     .ledger-header h2 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Colored Section Headers */
+    .header-income {
+      background: var(--green-bg);
+      border-bottom-color: var(--green-border);
+      color: var(--green);
+    }
+    .header-income .save-note { color: var(--green); opacity: 0.8; }
+
+    .header-expenses {
+      background: var(--terracotta-bg);
+      border-bottom-color: var(--terracotta-border);
+      color: var(--terracotta);
+    }
+
+    .header-cards {
+      background: var(--blue-bg);
+      border-bottom-color: var(--blue-border);
+      color: var(--blue);
     }
 
     .ledger-header-actions {
@@ -226,9 +254,9 @@
     th {
       font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       color: var(--ink-muted);
-      font-weight: 600;
+      font-weight: 700;
       padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
@@ -246,11 +274,11 @@
     tbody tr:hover { background: #FAF9F6; }
 
     .due-cell {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
       width: 72px;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .vendor-btn {
@@ -281,13 +309,12 @@
     .input-prefix {
       position: absolute;
       left: 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--ink-faint);
       pointer-events: none;
     }
 
-    input[type="number"], input[type="date"], input[type="text"] {
+    input[type="number"], input[type="text"], select {
       width: 100%;
       padding: 6px 8px;
       border: 1px solid var(--border);
@@ -299,18 +326,18 @@
     }
 
     input[type="number"] {
-      font-family: 'JetBrains Mono', monospace;
       padding-left: 20px;
       text-align: right;
+      font-variant-numeric: tabular-nums;
     }
 
-    input[type="date"] {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      width: 138px;
+    input.date-short {
+      width: 96px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
-    input:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--ink);
       background: var(--surface);
@@ -356,8 +383,8 @@
       align-items: center;
     }
 
-    .add-row-bar input[type="text"] {
-      max-width: 220px;
+    .add-row-bar input[type="text"], .add-row-bar select {
+      max-width: 230px;
       background: var(--surface);
     }
 
@@ -397,9 +424,8 @@
     }
 
     .chart-header h3 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 500;
+      font-size: 1.2rem;
+      font-weight: 700;
     }
 
     .chart-svg-wrap {
@@ -440,8 +466,8 @@
     @media (max-width: 720px) {
       .container { padding: 24px 12px 60px; }
       header { align-items: flex-start; }
-      .brand h1 { font-size: 1.75rem; }
-      input[type="date"] { width: 128px; }
+      .brand h1 { font-size: 1.65rem; }
+      input.date-short { width: 82px; }
       .input-wrap { width: 104px; }
     }
   </style>
@@ -493,10 +519,10 @@
 
       <!-- Income Section -->
       <section class="ledger-card">
-        <div class="ledger-header">
+        <div class="ledger-header header-income">
           <h2>Monthly Income</h2>
           <div class="ledger-header-actions">
-            <span style="font-size: 0.76rem; color: var(--ink-muted);" id="save-indicator">Auto-saved locally</span>
+            <span class="save-note" style="font-size: 0.76rem;" id="save-indicator">Auto-saved locally</span>
             <button class="btn btn-sm" id="toggle-add-income">+ Add Income</button>
           </div>
         </div>
@@ -526,7 +552,7 @@
 
       <!-- Fixed & Variable Monthly Bills -->
       <section class="ledger-card">
-        <div class="ledger-header">
+        <div class="ledger-header header-expenses">
           <h2>Monthly Bills &amp; Household Expenses</h2>
           <div class="ledger-header-actions">
             <button class="btn btn-sm" id="toggle-add-bill">+ Add Bill</button>
@@ -556,12 +582,20 @@
         </div>
       </section>
 
-      <!-- Monthly Credit Card Payments -->
+      <!-- Monthly Credit Card Payments (Dropdown Selector) -->
       <section class="ledger-card">
-        <div class="ledger-header">
+        <div class="ledger-header header-cards">
           <h2>Credit Card Payments</h2>
           <div class="ledger-header-actions">
-            <button class="btn btn-sm" id="toggle-add-cc">+ Add Card</button>
+            <select id="cc-dropdown" style="width: auto; min-width: 210px; background: var(--surface);">
+              <option value="">Select a card to add...</option>
+              <option value="chase-marriott">Chase (Marriott) — Due 4th</option>
+              <option value="amex">AMEX — Due 11th</option>
+              <option value="paypal">PayPal — Due 15th</option>
+              <option value="chase-amazon">Chase (Amazon) — Due 18th</option>
+              <option value="__custom__">+ Custom Card...</option>
+            </select>
+            <button class="btn btn-sm" id="add-selected-cc">+ Add</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -580,8 +614,8 @@
             <tbody id="cc-tbody"></tbody>
           </table>
         </div>
-        <div class="add-row-bar hidden" id="add-cc-bar">
-          <input type="text" id="new-cc-name" placeholder="Card name (e.g., Discover)" />
+        <div class="add-row-bar hidden" id="add-cc-custom-bar">
+          <input type="text" id="new-cc-name" placeholder="Custom card name" />
           <input type="text" id="new-cc-due" placeholder="Due date (e.g., 22nd)" style="max-width: 160px;" />
           <button class="btn btn-primary btn-sm" id="confirm-add-cc">Add Card</button>
           <button class="btn btn-sm" id="cancel-add-cc">Cancel</button>
@@ -590,7 +624,7 @@
 
       <footer>
         <span>Data persists automatically in your browser (localStorage). Use Export Backup to sync or move between devices.</span>
-        <span class="mono" id="ledger-total-footer">Grand Total Paid: $0.00</span>
+        <span class="num" id="ledger-total-footer">Grand Total Paid: $0.00</span>
       </footer>
     </div>
 
@@ -676,14 +710,14 @@
       { id: 'gas', dueDay: null, dueLabel: '—', name: 'Gas' },
     ];
 
-    const DEFAULT_CARDS = [
-      { id: 'chase-marriott', dueDay: 4, dueLabel: '4th', name: 'Chase (Marriott)' },
-      { id: 'amex', dueDay: 11, dueLabel: '11th', name: 'AMEX' },
-      { id: 'paypal', dueDay: 15, dueLabel: '15th', name: 'PayPal' },
-      { id: 'chase-amazon', dueDay: 18, dueLabel: '18th', name: 'Chase (Amazon)' },
-    ];
+    const CARD_CATALOG = {
+      'chase-marriott': { id: 'chase-marriott', dueDay: 4, dueLabel: '4th', name: 'Chase (Marriott)' },
+      'amex': { id: 'amex', dueDay: 11, dueLabel: '11th', name: 'AMEX' },
+      'paypal': { id: 'paypal', dueDay: 15, dueLabel: '15th', name: 'PayPal' },
+      'chase-amazon': { id: 'chase-amazon', dueDay: 18, dueLabel: '18th', name: 'Chase (Amazon)' },
+    };
 
-    const STORAGE_KEY = 'monthly_ledger_data_v2';
+    const STORAGE_KEY = 'monthly_ledger_data_v3';
     const MONTH_NAMES = [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
@@ -702,7 +736,7 @@
         config: {
           income: structuredClone(DEFAULT_INCOME),
           bills: structuredClone(DEFAULT_BILLS),
-          cards: structuredClone(DEFAULT_CARDS),
+          cards: [], // Added from the dropdown as needed
         },
         months: {}
       };
@@ -751,7 +785,7 @@
 
     function getItemStatus(item, entry, isIncome) {
       const hasActual = entry && entry.actual !== '' && entry.actual !== undefined && parseFloat(entry.actual) > 0;
-      const hasDate = entry && entry.date;
+      const hasDate = entry && entry.date && entry.date.trim() !== '';
       if (hasActual || hasDate) {
         return { label: isIncome ? 'Received' : 'Paid', cls: 'status-paid' };
       }
@@ -779,8 +813,11 @@
       const isCurrentRealMonth = (today.getFullYear() === currentYear && today.getMonth() === currentMonth);
 
       if (list.length === 0) {
+        const emptyText = category === 'cards'
+          ? 'No credit card payments selected. Use the dropdown above to add one.'
+          : 'No items in this section yet.';
         const emptyTr = document.createElement('tr');
-        emptyTr.innerHTML = `<td colspan="7" style="color: var(--ink-faint); font-style: italic; text-align: center; padding: 16px;">No items in this section yet.</td>`;
+        emptyTr.innerHTML = `<td colspan="7" style="color: var(--ink-faint); font-style: italic; text-align: center; padding: 16px;">${emptyText}</td>`;
         tbody.appendChild(emptyTr);
         return { sumExpected, sumActual, unpaidCount, upcomingCount };
       }
@@ -792,7 +829,7 @@
         if (!isNaN(exp) && exp > 0) sumExpected += exp;
         if (!isNaN(act) && act > 0) sumActual += act;
 
-        const isDone = (!isNaN(act) && act > 0) || Boolean(entry.date);
+        const isDone = (!isNaN(act) && act > 0) || Boolean(entry.date && entry.date.trim());
         if (!isDone) {
           unpaidCount++;
           if (item.dueDay && isCurrentRealMonth) {
@@ -823,7 +860,7 @@
             </div>
           </td>
           <td>
-            <input type="date" value="${entry.date || ''}" data-cat="${category}" data-id="${item.id}" data-field="date" />
+            <input type="text" class="date-short" placeholder="MM/DD" maxlength="10" value="${entry.date || ''}" data-cat="${category}" data-id="${item.id}" data-field="date" />
           </td>
           <td>
             <span class="status-pill ${status.cls}">${status.label}</span>
@@ -942,9 +979,9 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td style="font-weight: 500;">${p.fullLabel}</td>
-          <td class="mono">${p.expected > 0 ? fmtCurrency(p.expected) : '—'}</td>
-          <td class="mono">${p.actual > 0 ? fmtCurrency(p.actual) : '—'}</td>
-          <td class="mono" style="color: var(--ink-muted);">${p.date || '—'}</td>
+          <td class="num">${p.expected > 0 ? fmtCurrency(p.expected) : '—'}</td>
+          <td class="num">${p.actual > 0 ? fmtCurrency(p.actual) : '—'}</td>
+          <td class="num" style="color: var(--ink-muted);">${p.date || '—'}</td>
           <td><span class="status-pill ${p.actual > 0 ? 'status-paid' : 'status-unpaid'}">${p.actual > 0 ? (category === 'income' ? 'Received' : 'Paid') : 'No Entry'}</span></td>
         `;
         hTbody.appendChild(tr);
@@ -976,12 +1013,12 @@
         const y = padT + plotH - (val / maxVal) * plotH;
         gridLines += `
           <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2DFD7" stroke-dasharray="3,3" />
-          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#8C8E87">$${Math.round(val)}</text>
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-family="Roboto, sans-serif" font-size="11" fill="#8C8E87">$${Math.round(val)}</text>
         `;
       }
 
       const xLabels = coords.map(c =>
-        `<text x="${c.x}" y="${H - 12}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5F615C">${c.label}</text>`
+        `<text x="${c.x}" y="${H - 12}" text-anchor="middle" font-family="Roboto, sans-serif" font-size="11" fill="#5F615C">${c.label}</text>`
       ).join('');
 
       const dots = coords.map(c =>
@@ -1001,7 +1038,7 @@
       `;
     }
 
-    // Helper to wire add/cancel toggle bars
+    // Wire Income & Bills Add Bars
     function setupAddBar(category, toggleId, barId, nameId, dueId, confirmId, cancelId) {
       const bar = document.getElementById(barId);
       const nameEl = document.getElementById(nameId);
@@ -1039,7 +1076,58 @@
 
     setupAddBar('income', 'toggle-add-income', 'add-income-bar', 'new-income-name', 'new-income-due', 'confirm-add-income', 'cancel-add-income');
     setupAddBar('bills', 'toggle-add-bill', 'add-bill-bar', 'new-bill-name', 'new-bill-due', 'confirm-add-bill', 'cancel-add-bill');
-    setupAddBar('cards', 'toggle-add-cc', 'add-cc-bar', 'new-cc-name', 'new-cc-due', 'confirm-add-cc', 'cancel-add-cc');
+
+    // Wire Credit Card Dropdown Selector
+    const ccDropdown = document.getElementById('cc-dropdown');
+    const ccCustomBar = document.getElementById('add-cc-custom-bar');
+
+    document.getElementById('add-selected-cc').addEventListener('click', () => {
+      const val = ccDropdown.value;
+      if (!val) return;
+      if (val === '__custom__') {
+        ccCustomBar.classList.remove('hidden');
+        document.getElementById('new-cc-name').focus();
+        return;
+      }
+      const card = CARD_CATALOG[val];
+      if (!card) return;
+      const alreadyExists = store.config.cards.some(c => c.id === card.id);
+      if (!alreadyExists) {
+        store.config.cards.push(structuredClone(card));
+        saveStore(false);
+        renderLedger();
+      } else {
+        showToast(`${card.name} is already listed`);
+      }
+      ccDropdown.value = '';
+    });
+
+    document.getElementById('cancel-add-cc').addEventListener('click', () => {
+      ccCustomBar.classList.add('hidden');
+      document.getElementById('new-cc-name').value = '';
+      document.getElementById('new-cc-due').value = '';
+      ccDropdown.value = '';
+    });
+
+    document.getElementById('confirm-add-cc').addEventListener('click', () => {
+      const nameEl = document.getElementById('new-cc-name');
+      const dueEl = document.getElementById('new-cc-due');
+      const name = nameEl.value.trim();
+      if (!name) return;
+      const dueLabel = dueEl.value.trim() || '—';
+      store.config.cards.push({
+        id: `cards-${Date.now()}`,
+        name,
+        dueLabel,
+        dueDay: parseDueDay(dueLabel)
+      });
+      nameEl.value = '';
+      dueEl.value = '';
+      ccCustomBar.classList.add('hidden');
+      ccDropdown.value = '';
+      saveStore(false);
+      renderLedger();
+    });
 
     // Navigation
     document.getElementById('prev-month').addEventListener('click', () => {
